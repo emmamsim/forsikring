@@ -1,0 +1,1322 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Be om forsikringstilbud</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Figtree:wght@400;500;600&family=Yellowtail&display=swap" rel="stylesheet">
+<style>
+/* Mørk merkevareflate, én kolonne på 1176px med to-kolonners skjemagrid. */
+:root {
+  --bg: #120a08;
+  --surface: #1b1210;
+  --surface-2: #2a1f1c;
+  --line: #4f332d;
+  --line-strong: #7d544b;
+  --ink: #f7efec;
+  --ink-2: #c9b8b2;
+  --rose: #ea927d;
+  --red: #c13a25;
+  --red-hi: #d84b33;
+  --nav-active: #5a271f;
+  --tag-bg: #2d2c1c;
+  --tag-ink: #ece3c2;
+  --amber: #f2b23e;
+  --green: #5d8c4b;
+  --error: #ff9480;
+  --step-error: #c84b47;
+  --step-error-ink: #eba293;
+  --display: "Bebas Neue", "Oswald", "Arial Narrow", Impact, sans-serif;
+  --body: "Figtree", "Helvetica Neue", Arial, sans-serif;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--body);
+  font-size: 16px;
+  line-height: 1.45;
+  -webkit-font-smoothing: antialiased;
+  padding-bottom: 96px;
+}
+a { color: inherit; }
+button, input, select { font: inherit; color: inherit; }
+.sr-only {
+  position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+:focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; }
+[hidden] { display: none !important; }
+
+.wrap { max-width: 1176px; margin: 0 auto; padding: 0 24px; }
+
+/* Header */
+.site-head { padding-top: 34px; }
+.site-head .wrap { display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+.logo { display: inline-flex; flex-direction: column; line-height: 0.85; text-decoration: none; }
+.logo-main { font-family: var(--display); font-size: 44px; letter-spacing: 1px; }
+.logo-main .re { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 3px; }
+.logo-script { font-family: "Yellowtail", cursive; color: var(--red-hi); font-size: 19px; margin: -2px 0 0 26px; }
+.nav {
+  display: flex; align-items: center; gap: 4px; padding: 6px 14px 6px 6px;
+  border: 1px solid #3a2724; border-radius: 8px;
+}
+.nav a { text-decoration: none; padding: 12px 16px; border-radius: 4px; font-size: 17px; }
+.nav a:hover { background: var(--surface-2); }
+.nav a.active { background: var(--nav-active); display: inline-flex; align-items: center; gap: 10px; }
+.nav .bell { padding: 12px; display: inline-flex; }
+.profile { display: flex; align-items: center; gap: 8px; margin-left: 20px; text-align: right; font-size: 16px; line-height: 1.2; }
+.profile small { display: block; color: var(--ink-2); font-size: 16px; }
+.avatar { width: 36px; height: 36px; border-radius: 4px; background: #4a201b; display: grid; place-items: center; font-family: var(--display); font-size: 28px; }
+
+.crumbs { margin: 40px 0 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; color: var(--rose); font-size: 16px; }
+.crumbs a { text-decoration: none; }
+.crumbs a:hover { text-decoration: underline; }
+.crumbs svg { color: var(--rose); }
+
+main.wrap { padding-top: 48px; }
+
+/* Titler */
+.title-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 20px; margin: 0 0 6px; }
+.h1 {
+  font-family: var(--display); font-weight: 400; font-size: 64px; line-height: 0.95;
+  margin: 0; letter-spacing: 0.5px; text-transform: uppercase; text-wrap: balance;
+}
+.h1:focus { outline: none; }
+.tag { background: var(--tag-bg); color: var(--tag-ink); font-size: 14px; padding: 4px 8px; border-radius: 2px; white-space: nowrap; }
+.lede { margin: 8px 0 0; font-size: 19px; }
+
+/* Stepper */
+.stepper { margin-bottom: 44px; }
+.stepper-count { margin: 0 0 14px; font-size: 15px; font-weight: 500; text-transform: uppercase; letter-spacing: 0.2px; }
+.stepper ol { list-style: none; margin: 0; padding: 0; display: flex; gap: 18px; }
+.stepper li { flex: 1 1 0; min-width: 0; }
+.stepper li > span, .stepper li > button {
+  display: flex; flex-direction: column; gap: 12px; width: 100%; padding: 0; border: 0; background: none; text-align: left;
+}
+.stepper li > button { cursor: pointer; }
+.stepper li > button:hover .name { text-decoration: underline; }
+.stepper .bar { height: 6px; border-radius: 3px; background: var(--ink); }
+.stepper .done .bar { background: var(--green); }
+.stepper .current .bar { background: var(--amber); }
+.stepper .error .bar { background: var(--step-error); }
+.stepper li.error svg { color: var(--step-error-ink); }
+.stepper .done .step-link svg, .stepper .done .lbl svg { color: var(--ink-2); }
+
+/* Kompakt stepper (mer enn 7 steg) */
+.stepper.compact .bars { list-style: none; margin: 0; padding: 0; display: flex; gap: 14px; }
+.stepper.compact .bars li { flex: 1 1 0; min-width: 0; }
+.stepper-toggle {
+  display: inline-flex; align-items: center; gap: 14px; margin-top: 18px; padding: 4px 0; background: none; border: 0;
+  font-size: 15px; font-weight: 500; text-transform: uppercase; letter-spacing: .2px; cursor: pointer;
+}
+.stepper-toggle svg { transition: transform .2s ease; }
+.stepper-toggle[aria-expanded="false"] svg { transform: rotate(180deg); }
+.step-panel { margin-top: 16px; border: 1px solid #3a2a27; border-radius: 4px; padding: 18px 20px; }
+.step-panel ol { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 22px 40px; }
+.step-link {
+  display: inline-flex; align-items: center; gap: 12px; padding: 0; background: none; border: 0; font-size: 16px; text-align: left; cursor: pointer;
+}
+.step-link > span:first-child { text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 1px; }
+button.step-link:hover > span:first-child { text-decoration-thickness: 2px; }
+.stepper .current .step-link { font-weight: 600; cursor: default; }
+.stepper .step-panel li { flex: none; min-width: 0; }
+.stepper .step-panel li > .step-link { flex-direction: row; align-items: center; width: auto; gap: 12px; }
+.stepper .lbl { display: flex; align-items: center; gap: 4px; font-size: 16px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.stepper .lbl .name { overflow: hidden; text-overflow: ellipsis; }
+.stepper .current .lbl { font-weight: 600; }
+.stepper .lbl svg { flex: none; margin-left: 6px; color: var(--ink-2); }
+
+/* Valg av forsikringer */
+.ins-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; margin-top: 40px; }
+.ins-card {
+  background: var(--surface); border: 1px solid var(--line-strong); border-radius: 4px;
+  padding: 14px 16px 12px 16px; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 16px;
+  transition: background-color .25s ease;
+}
+.ins-card.is-checked { background: #2a2220; }
+.ins-text { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; min-width: 0; }
+.ins-title { font-size: 19px; font-weight: 500; }
+.ins-more { background: none; border: 0; padding: 2px 0; font-size: 13px; color: var(--ink-2); cursor: pointer; }
+.ins-more:hover { color: var(--ink); text-decoration: underline; }
+.ins-desc { margin: 6px 0 2px; font-size: 15px; color: var(--ink-2); max-width: 60ch; }
+
+/* Teller: + glir ut til − 1 + */
+.counter {
+  --line: #cdb9b3;
+  display: inline-flex; align-items: stretch; justify-content: flex-end;
+  height: 36px; width: 36px; border: 1px solid var(--line); border-radius: 4px; background: transparent; overflow: hidden;
+  transition: width .32s cubic-bezier(.2, .8, .2, 1);
+}
+.counter.is-open { width: 108px; }
+.counter button {
+  flex: none; width: 35px; border: 0; border-radius: 0; background: none; color: var(--ink);
+  display: grid; place-items: center; cursor: pointer; transition: background-color .15s;
+}
+.counter button:hover { background: rgba(255, 255, 255, .08); }
+.counter button[aria-disabled="true"] { opacity: .35; cursor: not-allowed; }
+.counter button:hover[aria-disabled="true"] { background: none; }
+.counter button:focus-visible { outline: 2px solid var(--amber); outline-offset: -2px; }
+.counter .val {
+  flex: none; width: 36px; border-left: 1px solid var(--line); border-right: 1px solid var(--line);
+  display: grid; place-items: center; font-size: 15px; font-variant-numeric: tabular-nums;
+}
+.counter .c-minus, .counter .val {
+  opacity: 0; transform: translateX(24px); pointer-events: none;
+  transition: opacity .18s ease, transform .32s cubic-bezier(.2, .8, .2, 1);
+}
+.counter .c-plus { position: relative; z-index: 1; background: var(--surface); }
+.ins-card.is-checked .counter .c-plus { background: #2a2220; }
+.counter .c-plus:hover { background: #3a2f2c; }
+.counter.is-open .c-minus, .counter.is-open .val { opacity: 1; transform: none; transition-delay: .06s, 0s; }
+.counter.is-open .c-minus { pointer-events: auto; }
+.counter .val-n { display: inline-block; }
+.counter .val.bump .val-n { animation: bump .22s ease; }
+@keyframes bump { 40% { transform: scale(1.25); } }
+
+.count { margin: 64px 0 18px; font-size: 16px; }
+
+/* Knapper */
+.btn {
+  display: inline-flex; align-items: center; gap: 10px; border-radius: 4px; padding: 7px 14px; font-size: 17px; font-weight: 500;
+  cursor: pointer; border: 1px solid transparent; line-height: 1.3;
+}
+.btn.primary { background: var(--red); color: #fff; }
+.btn.primary:hover { background: var(--red-hi); }
+.btn.secondary { background: transparent; border-color: var(--ink); color: var(--ink); }
+.btn.secondary:hover { background: var(--surface-2); }
+.btn.light { background: var(--ink); color: #1b1210; }
+.btn.light:hover { background: #fff; }
+.btn-ghost { display: inline-flex; align-items: center; gap: 10px; background: none; border: 0; padding: 8px 4px; font-size: 17px; font-weight: 500; cursor: pointer; }
+.btn-ghost:hover { text-decoration: underline; }
+.btn-link { display: inline-flex; align-items: center; gap: 8px; background: none; border: 0; padding: 4px 0; color: var(--rose); font-size: 16px; font-weight: 500; cursor: pointer; }
+.btn-link:hover { text-decoration: underline; }
+
+.rule { border: 0; border-top: 1px solid #5a4a46; margin: 56px 0 22px; }
+
+/* Ring meg */
+.callback {
+  background: var(--surface); border: 1px solid #2f2220; border-radius: 2px; padding: 40px 56px;
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 24px 48px; align-items: center;
+}
+.callback h2 { font-family: var(--display); font-weight: 400; font-size: 44px; line-height: 1; margin: 0; text-transform: uppercase; }
+.callback p { margin: 8px 0 0; color: var(--rose); font-size: 19px; }
+.callback form { display: flex; align-items: flex-end; gap: 14px; flex-wrap: wrap; }
+.callback .field { min-width: 260px; }
+.callback .ok { color: var(--ink); background: #1f2a1b; border-left: 3px solid var(--green); padding: 10px 14px; margin: 0; font-size: 16px; }
+
+/* Skjema */
+.form { margin-top: 44px; }
+.grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 18px; max-width: 1143px; align-items: end; }
+.field { display: flex; flex-direction: column; gap: 6px; min-width: 0; margin: 0; padding: 0; border: 0; }
+.field.full { grid-column: 1 / -1; }
+.field.group { margin-top: 28px; }
+.field > label, .field > legend { font-size: 16px; padding: 0; }
+.field > legend { font-weight: 500; margin-bottom: 6px; }
+.field.group + .field.group { margin-top: 18px; }
+.opt { color: var(--ink-2); font-weight: 400; }
+.help { margin: -2px 0 4px; color: var(--rose); font-size: 15.5px; max-width: 62ch; }
+.input-wrap { position: relative; }
+.input, .select {
+  width: 100%; height: 38px; background: var(--surface); border: 1px solid var(--line-strong); border-radius: 4px;
+  padding: 0 14px; font-size: 16.5px; color: var(--ink);
+}
+.input::placeholder { color: #8d7770; }
+.input:hover, .select:hover { border-color: #a06e63; }
+.input:focus, .select:focus { outline: 2px solid var(--amber); outline-offset: 0; border-color: transparent; }
+.has-suffix { display: flex; }
+.has-suffix .input { border-radius: 4px 0 0 4px; min-width: 0; }
+.addon {
+  flex: none; min-width: 58px; padding: 0 16px; display: grid; place-items: center;
+  border: 1px solid var(--line-strong); border-left: 0; border-radius: 0 4px 4px 0; background: var(--surface);
+  color: var(--rose); font-size: 15.5px;
+}
+.has-suffix .input.invalid + .addon { border-color: var(--error); }
+.select { appearance: none; padding-right: 44px; cursor: pointer; }
+.select-wrap { position: relative; }
+.select-wrap svg { position: absolute; right: 14px; top: 50%; transform: translateY(-50%); pointer-events: none; }
+.input.invalid, .select.invalid { border-color: var(--error); box-shadow: inset 0 0 0 1px var(--error); }
+.err { display: flex; gap: 6px; align-items: flex-start; margin: 0; color: var(--error); font-size: 15px; }
+.err svg { flex: none; margin-top: 2px; }
+
+.choices { display: flex; flex-direction: column; gap: 12px; }
+.choices.inline { flex-direction: row; flex-wrap: wrap; gap: 12px 32px; }
+.choice { display: inline-flex; align-items: flex-start; gap: 10px; cursor: pointer; font-size: 16.5px; position: relative; }
+.choice input { position: absolute; opacity: 0; width: 20px; height: 20px; margin: 0; }
+.choice .mark { flex: none; width: 20px; height: 20px; border: 2px solid #8a5a50; display: grid; place-items: center; margin-top: 1px; color: transparent; }
+.choice.radio .mark { border-radius: 50%; }
+.choice.check .mark { border-radius: 2px; }
+.choice input:checked + .mark { background: var(--red); border-color: var(--red); color: #fff; }
+.choice.radio input:checked + .mark::after { content: ""; width: 6px; height: 6px; border-radius: 50%; background: #fff; }
+.choice input:focus-visible + .mark { outline: 2px solid var(--amber); outline-offset: 2px; }
+.choice:hover .mark { border-color: #b07a6e; }
+.group.invalid .mark { border-color: var(--error); }
+.choice .ch-help { display: block; color: var(--rose); font-size: 15.5px; margin-top: 4px; max-width: 62ch; }
+
+.repeat { gap: 14px; }
+.repeat > .help { margin-bottom: 4px; }
+.rep-row { display: flex; align-items: flex-end; gap: 18px; background: #1c1412; border-radius: 4px; padding: 14px 16px 16px; }
+.rep-row .grid { flex: 1; gap: 16px 18px; }
+.rep-remove { flex: none; display: inline-flex; align-items: center; gap: 6px; height: 38px; padding: 0 8px; background: none; border: 0; font-size: 16px; font-weight: 500; cursor: pointer; }
+.rep-remove:hover { text-decoration: underline; }
+.btn-sm { font-size: 16px; padding: 6px 14px; gap: 8px; }
+
+.actions { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 18px; margin-top: 64px; }
+.actions-main { display: flex; gap: 18px; }
+.confirm { background: var(--surface); border: 1px solid var(--line-strong); border-radius: 2px; padding: 16px 18px; max-width: 460px; }
+.confirm p { margin: 0 0 12px; }
+.confirm .row { display: flex; gap: 12px; flex-wrap: wrap; }
+
+.err-summary { margin: 28px 0 0; border: 1px solid var(--error); background: #2a1210; border-radius: 2px; padding: 16px 20px; max-width: 760px; }
+.err-summary:focus { outline: 2px solid var(--amber); outline-offset: 2px; }
+.err-summary p { margin: 0 0 6px; font-weight: 600; }
+.err-summary ul { margin: 0; padding-left: 20px; }
+.err-summary a { color: var(--error); }
+
+.notice { margin: -16px 0 32px; background: var(--surface); border-left: 3px solid var(--amber); padding: 12px 16px; max-width: 760px; }
+.notice p { margin: 0; }
+.notice p + p { margin-top: 6px; }
+.notice .btn-link { margin-top: 6px; }
+
+/* Modal: endre forsikringer */
+dialog.modal {
+  background: var(--surface); color: var(--ink); border: 0; border-radius: 4px; padding: 28px 20px;
+  width: min(912px, calc(100% - 32px)); max-height: calc(100% - 32px); overflow: auto;
+}
+dialog.modal::backdrop { background: rgba(90, 86, 84, 0.82); }
+.modal-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; }
+.modal-head h2 { margin: 0; font-size: 32px; line-height: 1.2; font-weight: 600; text-wrap: balance; }
+.modal-close { flex: none; background: none; border: 0; padding: 6px; color: var(--rose); cursor: pointer; border-radius: 4px; }
+.modal-close:hover { background: var(--surface-2); }
+.modal .ins-grid { margin-top: 24px; gap: 24px; }
+.modal-foot { display: flex; justify-content: flex-end; align-items: center; flex-wrap: wrap; gap: 12px 20px; margin-top: 24px; }
+.modal-foot .err { margin-right: auto; }
+
+/* Trekkspill */
+.acc { margin-top: 56px; background: #1a1210; border-radius: 2px; }
+.acc-h { margin: 0; font-size: inherit; }
+.acc-btn {
+  width: 100%; display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 16px 16px;
+  background: none; border: 0; text-align: left; font-size: 19px; font-weight: 500; cursor: pointer;
+}
+.acc-btn svg { transition: transform .15s; }
+.acc-btn[aria-expanded="true"] svg { transform: rotate(180deg); }
+.acc-panel { padding: 0 16px 16px; }
+.acc-panel .ins-grid { margin-top: 0; }
+.acc-note { margin: 14px 0 0; color: var(--ink-2); min-height: 1.4em; }
+
+/* Oppsummering */
+.h2 { font-family: var(--display); font-weight: 400; font-size: 36px; line-height: 1; margin: 56px 0 14px; text-transform: uppercase; letter-spacing: .3px; }
+.chips { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 12px; }
+.chip { background: #2a201d; border: 0; border-radius: 2px; padding: 6px 10px; font-size: 17px; cursor: pointer; }
+.chip:hover { background: #3a2d29; }
+.issue-box { margin-top: 48px; background: #512e2b; border-radius: 4px; padding: 26px 30px; }
+.issue-box:focus { outline: 2px solid var(--amber); outline-offset: 2px; }
+.issue-box p { margin: 0 0 14px; font-size: 19px; font-weight: 500; }
+.issue-box ul { margin: 0; padding-left: 20px; display: grid; gap: 12px; }
+.issue-box a { color: var(--ink); text-underline-offset: 4px; }
+
+/* Bekreftelse */
+.done-title { gap: 20px; flex-wrap: nowrap; }
+.ok-circle { flex: none; color: #93ad88; }
+.done-lede { max-width: 62ch; line-height: 1.55; }
+a.btn { text-decoration: none; }
+
+/* Kvittering */
+.receipt { margin-top: 40px; display: grid; gap: 12px; max-width: 760px; }
+.receipt-item { background: var(--surface); border: 1px solid var(--line); padding: 14px 16px; border-radius: 2px; }
+.receipt-item strong { display: block; font-weight: 600; }
+.receipt-item span { color: var(--ink-2); font-size: 15px; }
+
+/* Prototypeverktøy */
+.proto {
+  position: fixed; right: 16px; bottom: 16px; z-index: 10; display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+  background: #f4f1ee; color: #1b1210; border-radius: 10px; padding: 8px 10px; box-shadow: 0 6px 24px rgba(0,0,0,.45);
+  font-size: 14px;
+}
+.proto-label { font-weight: 600; padding: 0 4px; }
+.proto button { background: #fff; border: 1px solid #c9c0bb; border-radius: 6px; padding: 5px 10px; cursor: pointer; color: #1b1210; font-size: 14px; }
+.proto button:hover { background: #ece6e2; }
+
+@media (max-width: 1060px) {
+  .nav a:not(.active):not(.bell) { display: none; }
+}
+@media (max-width: 760px) {
+  .wrap { padding: 0 16px; }
+  .nav { display: none; }
+  .profile { margin-left: 0; }
+  .h1 { font-size: 46px; }
+  .ins-grid, .grid { grid-template-columns: 1fr; }
+  .callback { grid-template-columns: 1fr; padding: 24px 20px; }
+  .callback h2 { font-size: 36px; }
+  .callback .field { min-width: 0; flex: 1 1 200px; }
+  .stepper ol { gap: 8px; }
+  .stepper li:not(.current) .lbl { display: none; }
+  .stepper .lbl { white-space: normal; }
+  .actions { margin-top: 40px; }
+  .proto { left: 16px; right: 16px; justify-content: center; }
+}
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; }
+}
+</style>
+</head>
+<body>
+<header class="site-head">
+  <div class="wrap">
+    <a href="#" class="logo" data-noop aria-label="Refuel Drivers Club, forsiden">
+      <span class="logo-main"><span class="re">Rē</span>FUEL</span>
+      <span class="logo-script">Drivers Club</span>
+    </a>
+    <div style="display:flex;align-items:center;gap:12px">
+      <nav class="nav" aria-label="Hovedmeny">
+        <a href="#" data-noop>Aktuelt</a>
+        <a href="#" data-noop>Kalender</a>
+        <a href="#" data-noop class="active" aria-current="page">Medlemsfordeler
+          <svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 15l6-6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <a href="#" data-noop>Garasjen</a>
+        <a href="#" data-noop>Historien</a>
+        <a href="#" data-noop class="bell" aria-label="Varsler">
+          <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9a6 6 0 1 1 12 0c0 6 2.5 7.5 2.5 7.5h-17S6 15 6 9Zm4 11a2 2 0 0 0 4 0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+      </nav>
+      <div class="profile"><div>Edvin<small>1234123</small></div><span class="avatar" aria-hidden="true">E</span></div>
+    </div>
+  </div>
+  <div class="wrap">
+    <ol class="crumbs" aria-label="Brødsmulesti">
+      <li><a href="#" data-noop>Forsiden</a></li>
+      <li aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></li>
+      <li><a href="#" data-noop>Forsikring</a></li>
+      <li aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></li>
+      <li><a href="#" data-noop aria-current="page">Be om tilbud</a></li>
+    </ol>
+  </div>
+</header>
+
+<main class="wrap" id="app"></main>
+
+<aside class="proto" aria-label="Prototypeverktøy">
+  <span class="proto-label">Prototype</span>
+  <button type="button" data-proto="fill">Fyll ut eksempeldata</button>
+  <button type="button" data-proto="fill-all">Fyll ut alle steg</button>
+  <button type="button" data-proto="reset">Start på nytt</button>
+</aside>
+
+<script>
+(function () {
+  "use strict";
+
+  /* ---------- Ikoner ---------- */
+  const I = {
+    check: '<svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    checkSm: '<svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    chevDown: '<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    arrow: '<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    trash: '<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    alert: '<svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7.5v5.5M12 16.5v.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>',
+    pencil: '<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-4L16 5l3 3L8 19l-4 1ZM14 7l3 3" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    close: '<svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>',
+    minus: '<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
+    plusLg: '<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4.5v15M4.5 12h15" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>',
+    xSm: '<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>',
+    chevUp: '<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 15l6-6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    okCircle: '<svg class="ok-circle" width="56" height="56" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M15 24.5l6 6 12-13" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    plus: '<svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>'
+  };
+
+  /* ---------- Hjelpere ---------- */
+  const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const grp = (d) => String(d).replace(/\B(?=(\d{3})+(?!\d))/g, " ");
+  const YEAR = new Date().getFullYear();
+  const opts = (arr) => arr.map((o) => (typeof o === "string" ? { value: o.toLowerCase().replace(/[^a-zæøå0-9]+/g, "-"), label: o } : o));
+  const num = (arr, unit) => arr.map((n) => ({ value: String(n), label: grp(n) + (unit ? " " + unit : "") }));
+  const JA_NEI = opts(["Ja", "Nei"]);
+  const DEKNING_HELP = "Kort beskrivelse av de ulike dekningene her.";
+  const DEKNING_3 = opts(["Basis", "Utvidet", "Super"]);
+
+  // Feltfabrikker
+  const text = (id, label, o = {}) => ({ type: "text", id, label, ...o });
+  const select = (id, label, options, o = {}) => ({ type: "select", id, label, options, ...o });
+  const radio = (id, label, options, o = {}) => ({ type: "radio", id, label, options, ...o });
+  const checks = (id, label, options, o = {}) => ({ type: "checks", id, label, options, ...o });
+  const repeat = (id, label, fields, o = {}) => ({ type: "repeat", id, label, fields, ...o });
+
+  const KJORELENGDE = num([2000, 5000, 8000, 12000, 16000, 20000, 25000]);
+  const STACK3 = DEKNING_3; // Basis/Utvidet/Super, vist under hverandre
+  const TILLEGGSBYGG = repeat("tilleggsbygg", "Tilleggsbygg", [
+    text("type", "Type bygg", { ex: "Garasje" }),
+    text("areal", "Bruksareal", { v: "int", suffix: "m²", ex: "36", inputmode: "numeric" })
+  ], { help: "Legg til garasje, uthus, anneks og andre bygg på tomten. Hopp over hvis du ikke har noen.", add: "Legg til tilleggsbygg", item: "Tilleggsbygg", min: 0, ex: [{ type: "Garasje", areal: "36" }] });
+
+  /* ---------- Forsikringstyper ---------- */
+  const INS = [
+    {
+      id: "veteran", title: "Veteran- og entusiastkjøretøy", short: "Veteran- og entusiast", heading: "Veteran- og entusiastkjøretøy",
+      intro: "Fyll ut informasjon om kjøretøyet.",
+      desc: "For veteranbiler og entusiastkjøretøy som brukes lite. Kjøretøyet må besiktes digitalt før forsikringen kan tegnes.",
+      fields: [
+        text("regnr", "Registreringsnummer", { v: "regnr", ex: "AE 123456", upper: true }),
+        text("arsmodell", "Årsmodell", { v: "year", ex: "1960", inputmode: "numeric", maxlength: 4 }),
+        text("merke", "Merke", { ex: "Chevrolet" }),
+        text("modell", "Modell", { ex: "Corvette" }),
+        text("markedsverdi", "Markedsverdi", { v: "money", suffix: "kr", ex: "200 000", inputmode: "numeric" }),
+        text("km", "Kilometerstand", { v: "int", suffix: "km", ex: "120 000", inputmode: "numeric" }),
+        select("kjorelengde", "Årlig kjørelengde", KJORELENGDE, { ex: "12000" }),
+        select("egenandel", "Egenandel", num([8000, 10000, 12000, 25000, 50000]), { ex: "10000" }),
+        radio("under23", "Fører under 23 år?", JA_NEI, { inline: true, ex: "nei" }),
+        radio("dekning", "Velg dekning", opts(["Kasko", "Super"]), { inline: true, help: "Super gir deg alt i Kasko, pluss fritt valg av verksted, parkeringsskader uten bonustap og avtalt verdi.", ex: "super" }),
+        checks("tillegg", "Ønsker du tilleggsdekninger?", [
+          { value: "leiebil", label: "Leiebilforsikring på langtur ved driftsstans inntil 14 dager" },
+          { value: "motor", label: "Motor- og girskadeforsikring", help: "Anbefales kun på nyere kjøretøy der det kan dokumenteres at service er fulgt i henhold til fabrikantens krav. Kan kun tegnes på kjøretøy som har gått under 150 000 km." }
+        ], { optional: true, ex: ["motor"] })
+      ]
+    },
+    {
+      id: "bil", title: "Bil", heading: "Bil", intro: "Fyll ut informasjon om kjøretøyet.",
+      desc: "For personbil i daglig bruk. Velg mellom ansvar, delkasko, kasko og super.",
+      fields: [
+        text("regnr", "Registreringsnummer", { v: "regnr", ex: "AE 123456", upper: true }),
+        text("bonus", "Bonus", { v: "pct", suffix: "%", ex: "60", inputmode: "numeric", maxlength: 3 }),
+        select("kjorelengde", "Årlig kjørelengde", KJORELENGDE, { ex: "12000" }),
+        text("km", "Kilometerstand", { v: "int", suffix: "km", ex: "120 000", inputmode: "numeric" }),
+        radio("under23", "Fører under 23 år?", JA_NEI, { inline: true, ex: "nei" }),
+        radio("dekning", "Velg dekning", opts(["Ansvar", "Delkasko", "Kasko", "Super"]), { ex: "delkasko" })
+      ]
+    },
+    {
+      id: "hus", title: "Hus", heading: "Hus", intro: "Fyll ut informasjon om boligen.",
+      desc: "Bygningsforsikring for enebolig, rekkehus og tomannsbolig, inkludert tilleggsbygg på tomten.",
+      fields: [
+        text("adresse", "Adresse", { ex: "Øvre Torvgate 15", ac: "street-address" }),
+        text("postnr", "Postnummer", { v: "postnr", ex: "2821", inputmode: "numeric", maxlength: 4, ac: "postal-code" }),
+        text("areal", "Bruksareal på boligen", { v: "int", suffix: "m²", ex: "120", inputmode: "numeric" }),
+        TILLEGGSBYGG,
+        radio("dekning", "Velg dekning", STACK3, { ex: "utvidet" })
+      ]
+    },
+    {
+      id: "innbo", title: "Innbo", heading: "Innbo", intro: "Fyll ut informasjon om boligen.",
+      desc: "Dekker eiendelene dine i hjemmet, som møbler, klær og elektronikk.",
+      fields: [
+        text("adresse", "Adresse", { ex: "Øvre Torvgate 15", ac: "street-address" }),
+        text("postnr", "Postnummer", { v: "postnr", ex: "2821", inputmode: "numeric", maxlength: 4, ac: "postal-code" }),
+        radio("dekning", "Velg dekning", STACK3, { ex: "utvidet" })
+      ]
+    },
+    {
+      id: "hytte", title: "Hytte/fritidsbolig", heading: "Hytte/fritidsbolig", intro: "Fyll ut informasjon om boligen.",
+      desc: "For hytte og fritidsbolig.",
+      fields: [
+        text("adresse", "Adresse", { ex: "Øvre Torvgate 15" }),
+        text("postnr", "Postnummer", { v: "postnr", ex: "2821", inputmode: "numeric", maxlength: 4 }),
+        text("areal", "Bruksareal på boligen", { v: "int", suffix: "m²", ex: "120", inputmode: "numeric" }),
+        radio("vann", "Har boligen innlagt vann?", JA_NEI, { inline: true, ex: "nei" }),
+        radio("strom", "Har boligen innlagt strøm?", JA_NEI, { inline: true, ex: "nei" }),
+        TILLEGGSBYGG,
+        radio("dekning", "Velg dekning", STACK3, { ex: "utvidet" })
+      ]
+    },
+    {
+      id: "reise", title: "Reiseforsikring", short: "Reise", heading: "Reise", intro: "Fyll ut informasjon om dine reiser.",
+      desc: "Dekker blant annet sykdom, avbestilling og bagasje på reiser i Norden eller i hele verden.",
+      fields: [
+        radio("hvem", "Hvem skal forsikringen gjelde for?", opts(["Meg selv", "Meg og min familie"]), { inline: true, ex: "meg-og-min-familie" }),
+        radio("omrade", "Hvor reiser du?", opts(["Kun i Norden", "Hele verden"]), { inline: true, ex: "hele-verden" }),
+        radio("varighet", "Velg reiselengde forsikringen skal gjelde for", opts(["Inntil 45 dager", "Inntil 60 dager", "Inntil 180 dager"]), { ex: "inntil-60-dager" }),
+        radio("dekning", "Velg dekning", STACK3, { ex: "utvidet" })
+      ]
+    },
+    {
+      id: "verdisak", title: "Verdisak", heading: "Verdisak", intro: "Fyll ut informasjon om verdisaken.",
+      desc: "For gjenstander med høy verdi, som smykker, kunst, klokker og instrumenter.",
+      fields: [
+        text("hva", "Hva ønsker du å forsikre?", { ex: "Klokke" }),
+        text("verdi", "Verdi", { v: "money", suffix: "KR", ex: "19 000", inputmode: "numeric" })
+      ]
+    },
+    {
+      id: "dyr", title: "Dyr", heading: "Dyr", intro: "Fyll ut informasjon om dyret.",
+      desc: "Veterinær- og livsforsikring for hund, katt og hest.",
+      fields: [
+        text("navn", "Dyrets navn", { ex: "Voffen" }),
+        select("art", "Hvilket dyr ønsker du å forsikre?", opts(["Hund", "Katt", "Hest"]), { ex: "hund" }),
+        text("fodselsar", "Fødselsår", { v: "year", ex: "2020", inputmode: "numeric", maxlength: 4 }),
+        select("veterinar", "Veterinærforsikring", num([20000, 30000, 40000, 50000]), { ex: "20000" }),
+        radio("dekning", "Velg dekning", STACK3, { ex: "utvidet" }),
+        radio("liv", "Ønsker du livsforsikring?", JA_NEI, { inline: true, affects: true, ex: "nei" }),
+        text("livsum", "Sum livsforsikring", { v: "money", suffix: "kr", ex: "15 000", inputmode: "numeric", showIf: (v) => v.liv === "ja" })
+      ]
+    },
+    {
+      id: "bat", title: "Båt", heading: "Båt", intro: "Fyll ut informasjon om båten.",
+      desc: "For motorbåt, seilbåt og vannscooter.",
+      fields: [
+        select("type", "Velg type", opts(["Innenbordsmotor", "Utenbordsmotor", "Vannscooter", "Seilbåt", "Annet"]), { affects: true, ex: "innenbordsmotor" }),
+        text("merke", "Båtmerke", { ex: "Nordkapp" }),
+        text("annenType", "Hvilken type båt?", { ex: "Kano", showIf: (v) => v.type === "annet" }),
+        text("byggear", "Byggeår", { v: "year", ex: "2015", inputmode: "numeric", maxlength: 4 }),
+        text("postnr", "Postnummer hvor båten befinner seg", { v: "postnr", ex: "3018", inputmode: "numeric", maxlength: 4 }),
+        text("fot", "Antall fot", { v: "int", suffix: "ft", ex: "16", inputmode: "numeric" }),
+        text("motorer", "Antall motorer", { v: "int", ex: "1", inputmode: "numeric" }),
+        text("motormerke", "Merke på motor", { ex: "Mercury" }),
+        text("hk", "Antall hestekrefter per motor", { v: "int", suffix: "hk", ex: "115", inputmode: "numeric" }),
+        text("motorar", "Byggeår motor", { v: "year", ex: "2015", inputmode: "numeric", maxlength: 4 }),
+        text("sum", "Forsikringssum", { v: "money", suffix: "KR", ex: "300 000", inputmode: "numeric" }),
+        text("eierar", "Antall år som båteier", { v: "int", ex: "5", inputmode: "numeric" }),
+        radio("vinter", "Tas båten opp på vinterhalvåret?", JA_NEI, { inline: true, ex: "nei" }),
+        radio("securemark", "Securemark?", JA_NEI, { inline: true, ex: "nei" }),
+        radio("smabat", "Er båten registrert i Småbåtregisteret?", JA_NEI, { inline: true, ex: "nei" })
+      ]
+    },
+    {
+      id: "mc", title: "MC/Moped/ATV/Snøscooter", heading: "MC/Moped/ATV/Snøscooter", intro: "Fyll ut informasjon om kjøretøyet.",
+      desc: "For motorsykkel, moped, ATV og snøscooter.",
+      fields: [
+        text("regnr", "Registreringsnummer", { v: "regnr", ex: "AE 1234", upper: true }),
+        text("yngste", "Yngste sjåførs fødselsår", { v: "year", ex: "2004", inputmode: "numeric", maxlength: 4 }),
+        radio("eierforer", "Er eier alltid fører?", JA_NEI, { inline: true, ex: "nei" }),
+        radio("dekning", "Velg dekning", opts(["Ansvar", "Delkasko", "Kasko"]), { ex: "delkasko" })
+      ]
+    },
+    {
+      id: "traktor", title: "Traktor og andre maskiner", short: "Traktor og andre arbeidsmaskiner", heading: "Traktor og andre arbeidsmaskiner", intro: "Fyll ut informasjon om maskinen.",
+      desc: "For traktor, gravemaskin, hageredskap og andre motorredskaper.",
+      fields: [
+        text("regnr", "Registreringsnummer", { optional: true, hideOpt: true, upper: true, help: "La stå tomt hvis den ikke er registrert.", ex: "AE 123" }),
+        select("hva", "Hva skal forsikres?", opts(["Traktor 2-hjulsdrevet", "Traktor 4-hjulsdrevet", "Tilhenger til traktor", "Gravemaskin", "Minigraver", "Gressklipper", "Jordfreser", "Snøfreser", "Motorredskap", "Elsparkesykkel"]), { ex: "traktor-4-hjulsdrevet" })
+      ]
+    }
+  ];
+  const byId = Object.fromEntries(INS.map((i) => [i.id, i]));
+
+  const CONTACT = {
+    id: "kontakt", title: "Kontaktinfo", heading: "Informasjon om deg",
+    intro: "Fyll ut informasjon om deg selv, slik at vi kan gi deg et tilbud.",
+    fields: [
+      text("fornavn", "Fornavn", { ex: "Edvin", ac: "given-name" }),
+      text("etternavn", "Etternavn", { ex: "Nordmann", ac: "family-name" }),
+      text("telefon", "Telefonnummer", { v: "phone", ex: "912 34 567", inputmode: "tel", inputType: "tel", ac: "tel" }),
+      text("epost", "E-postadresse", { v: "email", ex: "edvin@eksempel.no", inputType: "email", ac: "email" })
+    ]
+  };
+  byId.kontakt = CONTACT;
+
+  /* ---------- Validering ---------- */
+  const digits = (s) => String(s || "").replace(/\s/g, "");
+  const V = {
+    regnr: (s) => /^[A-Za-zÆØÅæøå]{1,3}\s?\d{3,6}$/.test(s.trim()) || "Skriv inn et gyldig registreringsnummer, for eksempel AB 12345.",
+    year: (s) => (/^\d{4}$/.test(s.trim()) && +s >= 1885 && +s <= YEAR) || "Skriv inn et årstall mellom 1885 og " + YEAR + ".",
+    int: (s) => /^\d+$/.test(digits(s)) || "Bruk bare tall.",
+    money: (s) => /^\d+$/.test(digits(s)) || "Skriv beløpet med tall, for eksempel 200 000.",
+    postnr: (s) => /^\d{4}$/.test(s.trim()) || "Postnummeret må ha fire siffer.",
+    pct: (s) => (/^\d{1,3}$/.test(s.trim()) && +s <= 100) || "Skriv bonusen som et tall mellom 0 og 100.",
+    fnr: (s) => /^\d{11}$/.test(digits(s)) || "Fødselsnummeret må ha 11 siffer.",
+    phone: (s) => /^(\+47)?\d{8}$/.test(digits(s)) || "Skriv inn et norsk telefonnummer med 8 siffer.",
+    email: (s) => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(s.trim()) || "Skriv inn en gyldig e-postadresse, for eksempel navn@eksempel.no."
+  };
+
+  /* ---------- Tilstand ---------- */
+  const MAX_COUNT = 5;
+  const fresh = () => ({
+    view: "select",          // select | steps | done
+    counts: {},              // forsikringstype -> antall
+    draft: {},               // utkast i modalen
+    step: 0,
+    values: {},              // instansnøkkel (f.eks. bil-2) -> verdier
+    errors: {},              // beregnes ved rendering etter innsendingsforsøk
+    submitted: false,
+    expanded: new Set(),
+    selectError: "",
+    modalOpen: false,
+    stepperOpen: false,
+    notice: [],
+    callback: { phone: "", sent: false, error: "" }
+  });
+  let S = fresh();
+
+  const typeOf = (key) => (key === "kontakt" ? "kontakt" : key.replace(/-\d+$/, ""));
+  const defOf = (key) => byId[typeOf(key)];
+  const nOf = (key) => +key.split("-").pop();
+  const total = (counts) => Object.values(counts).reduce((a, b) => a + b, 0);
+  const instances = (counts = S.counts) => INS.flatMap((i) => Array.from({ length: counts[i.id] || 0 }, (_, k) => `${i.id}-${k + 1}`));
+  const steps = () => [...instances(), "kontakt", "oppsummering"];
+  const titleOf = (key, counts = S.counts) => {
+    if (key === "kontakt") return CONTACT.title;
+    if (key === "oppsummering") return "Oppsummering";
+    const d = defOf(key);
+    const t = d.short || d.title;
+    return (counts[d.id] || 0) > 1 ? `${t} #${nOf(key)}` : t;
+  };
+  const headingOf = (key) => {
+    if (key === "kontakt") return CONTACT.heading;
+    const d = defOf(key);
+    return (S.counts[d.id] || 0) > 1 ? `${d.heading} #${nOf(key)}` : d.heading;
+  };
+  const vals = (key) => (S.values[key] = S.values[key] || {});
+  const labelOf = (f, v) => (typeof f.label === "function" ? f.label(v) : f.label);
+
+  function ensureInit(key) {
+    const v = vals(key);
+    defOf(key).fields.forEach((f) => {
+      if (f.type === "repeat" && !Array.isArray(v[f.id])) v[f.id] = Array.from({ length: f.min || 0 }, () => ({}));
+    });
+  }
+
+  /* ---------- Feltrendering ---------- */
+  function errHTML(domId) {
+    const e = S.errors[domId];
+    return e ? `<p class="err" id="${domId}-err">${I.alert}<span>${esc(e.msg)}</span></p>` : "";
+  }
+  function describedBy(domId, hasHelp) {
+    const ids = [hasHelp ? domId + "-help" : "", S.errors[domId] ? domId + "-err" : ""].filter(Boolean).join(" ");
+    return ids ? ` aria-describedby="${ids}"` : "";
+  }
+
+  function fieldHTML(f, ctx) {
+    const { key, domId, value, v } = ctx;
+    if (f.showIf && !f.showIf(v)) return "";
+    const label = esc(labelOf(f, v));
+    const err = !!S.errors[domId];
+    const opt = f.optional && f.type !== "checks" && !f.hideOpt ? ' <span class="opt">(valgfritt)</span>' : "";
+    const help = f.help ? `<p class="help" id="${domId}-help">${esc(f.help)}</p>` : "";
+    const aff = f.affects ? " data-affects" : "";
+
+    if (f.type === "text") {
+      return `<div class="field${f.full ? " full" : ""}">
+        <label for="${domId}">${label}${opt}${f.suffix ? `<span class="sr-only"> (${f.suffix})</span>` : ""}</label>${help}
+        <div class="input-wrap${f.suffix ? " has-suffix" : ""}">
+          <input class="input${err ? " invalid" : ""}" id="${domId}" name="${domId}" data-key="${key}"
+            data-kind="${f.v || ""}"${f.upper ? " data-upper" : ""} type="${f.inputType || "text"}"
+            ${f.inputmode ? `inputmode="${f.inputmode}"` : ""} ${f.maxlength ? `maxlength="${f.maxlength}"` : ""}
+            ${f.placeholder ? `placeholder="${esc(f.placeholder)}"` : ""}
+            autocomplete="${f.ac || "off"}" value="${esc(value)}"${describedBy(domId, f.help)}${err ? ' aria-invalid="true"' : ""}>
+          ${f.suffix ? `<span class="addon" aria-hidden="true">${f.suffix}</span>` : ""}
+        </div>${errHTML(domId)}</div>`;
+    }
+    if (f.type === "select") {
+      return `<div class="field">
+        <label for="${domId}">${label}${opt}</label>${help}
+        <div class="select-wrap">
+          <select class="select${err ? " invalid" : ""}" id="${domId}" name="${domId}" data-key="${key}"${aff}${describedBy(domId, f.help)}${err ? ' aria-invalid="true"' : ""}>
+            <option value="" ${value ? "" : "selected"}>Velg</option>
+            ${f.options.map((o) => `<option value="${esc(o.value)}" ${o.value === value ? "selected" : ""}>${esc(o.label)}</option>`).join("")}
+          </select>${I.chevDown}
+        </div>${errHTML(domId)}</div>`;
+    }
+    if (f.type === "radio" || f.type === "checks") {
+      const isRadio = f.type === "radio";
+      const cur = isRadio ? value : Array.isArray(value) ? value : [];
+      return `<fieldset class="field full group${err ? " invalid" : ""}"${describedBy(domId, f.help)}>
+        <legend>${label}${opt}</legend>${help}
+        <div class="choices${f.inline ? " inline" : ""}">
+          ${f.options.map((o) => {
+            const oid = `${domId}-${o.value}`;
+            const on = isRadio ? cur === o.value : cur.includes(o.value);
+            return `<label class="choice ${isRadio ? "radio" : "check"}" for="${oid}">
+              <input type="${isRadio ? "radio" : "checkbox"}" id="${oid}" name="${domId}" value="${esc(o.value)}" data-key="${key}"${aff} ${on ? "checked" : ""}>
+              <span class="mark">${isRadio ? "" : I.check}</span>
+              <span>${esc(o.label)}${o.help ? `<span class="ch-help">${esc(o.help)}</span>` : ""}</span>
+            </label>`;
+          }).join("")}
+        </div>${errHTML(domId)}</fieldset>`;
+    }
+    if (f.type === "repeat") {
+      const items = Array.isArray(value) ? value : [];
+      return `<fieldset class="field full group repeat">
+        <legend>${label}</legend>${help}
+        ${items.map((item, i) => `<div class="rep-row">
+            <div class="grid">${f.fields.map((sf) => fieldHTML(sf, { key: `${key}|${i}|${sf.id}`, domId: `${domId}-${i}-${sf.id}`, value: item[sf.id], v: item })).join("")}</div>
+            ${items.length > (f.min || 0) ? `<button type="button" class="rep-remove" data-action="rep-remove" data-key="${key}|${i}">${I.xSm}Fjern<span class="sr-only"> ${esc(f.item.toLowerCase())} ${i + 1}</span></button>` : ""}
+          </div>`).join("")}
+        <div><button type="button" class="btn secondary btn-sm" data-action="rep-add" data-key="${key}">${I.plus}${esc(f.add)}</button></div>
+      </fieldset>`;
+    }
+    return "";
+  }
+
+  function fieldsHTML(key) {
+    const v = vals(key);
+    return defOf(key).fields.map((f) => fieldHTML(f, { key: `${key}|${f.id}`, domId: `${key}__${f.id}`, value: v[f.id], v })).join("");
+  }
+
+  /* ---------- Validering av et steg ---------- */
+  function validate(key) {
+    if (key === "oppsummering") return {};
+    const v = vals(key);
+    const errs = {};
+    const check = (f, value, domId, scope) => {
+      if (f.showIf && !f.showIf(scope)) return;
+      const label = labelOf(f, scope);
+      if (f.type === "text") {
+        const s = String(value || "").trim();
+        if (!s) { if (!f.optional) errs[domId] = { msg: "Dette feltet må fylles ut.", label, target: domId }; return; }
+        if (f.v && V[f.v]) { const r = V[f.v](s); if (r !== true) errs[domId] = { msg: r, label, target: domId }; }
+      } else if (f.type === "select") {
+        if (!value) errs[domId] = { msg: "Velg et alternativ.", label, target: domId };
+      } else if (f.type === "radio") {
+        if (!value) errs[domId] = { msg: "Velg ett av alternativene.", label, target: `${domId}-${f.options[0].value}` };
+      } else if (f.type === "checks") {
+        if (!f.optional && !(value || []).length) errs[domId] = { msg: "Velg minst ett alternativ.", label, target: `${domId}-${f.options[0].value}` };
+      } else if (f.type === "repeat") {
+        const items = Array.isArray(value) ? value : Array.from({ length: f.min || 0 }, () => ({}));
+        items.forEach((item, i) => f.fields.forEach((sf) => check(sf, item[sf.id], `${domId}-${i}-${sf.id}`, item)));
+      }
+    };
+    defOf(key).fields.forEach((f) => check(f, v[f.id], `${key}__${f.id}`, v));
+    return errs;
+  }
+  const isComplete = (key) => Object.keys(validate(key)).length === 0;
+
+  /* ---------- Teller (counter) ---------- */
+  function counterHTML(ins, n, ctx) {
+    const open = n > 0;
+    const t = esc(ins.title);
+    return `<div class="counter${open ? " is-open" : ""}" role="group" aria-label="Antall ${t}" data-ctx="${ctx}" data-ins="${ins.id}">
+      <button type="button" class="c-minus" data-action="count" data-delta="-1" aria-label="Fjern én ${t}" ${open ? "" : 'tabindex="-1" aria-hidden="true"'}>${I.minus}</button>
+      <span class="val" ${open ? "" : 'aria-hidden="true"'}><span class="val-n" aria-live="polite">${n}</span><span class="sr-only"> valgt</span></span>
+      <button type="button" class="c-plus" data-action="count" data-delta="1" aria-label="${open ? "Legg til én " + t + " til" : "Legg til " + t}" ${n >= MAX_COUNT ? 'aria-disabled="true"' : ""}>${I.plusLg}</button>
+    </div>`;
+  }
+
+  function insCard(ins, n, ctx) {
+    const cid = `${ctx}-${ins.id}`;
+    const open = S.expanded.has(cid);
+    return `<div class="ins-card${n > 0 ? " is-checked" : ""}" id="card-${cid}">
+      <div class="ins-text">
+        <span class="ins-title" id="${cid}-t">${esc(ins.title)}</span>
+        <button type="button" class="ins-more" data-action="details" data-cid="${cid}" aria-expanded="${open}" aria-controls="${cid}-desc">${open ? "Skjul detaljer" : "Detaljer"}<span class="sr-only"> om ${esc(ins.title)}</span></button>
+        <p class="ins-desc" id="${cid}-desc" ${open ? "" : "hidden"}>${esc(ins.desc)}</p>
+      </div>
+      ${counterHTML(ins, n, ctx)}
+    </div>`;
+  }
+
+  // Oppdaterer telleren direkte i DOM slik at animasjonen får spille
+  function updateCounter(el, n) {
+    const ins = byId[el.dataset.ins];
+    const t = ins.title;
+    const wasOpen = el.classList.contains("is-open");
+    el.classList.toggle("is-open", n > 0);
+    el.closest(".ins-card").classList.toggle("is-checked", n > 0);
+    const minus = el.querySelector(".c-minus");
+    const plus = el.querySelector(".c-plus");
+    const val = el.querySelector(".val");
+    const valN = el.querySelector(".val-n");
+    if (n > 0) { minus.removeAttribute("tabindex"); minus.removeAttribute("aria-hidden"); val.removeAttribute("aria-hidden"); }
+    else { minus.setAttribute("tabindex", "-1"); minus.setAttribute("aria-hidden", "true"); val.setAttribute("aria-hidden", "true"); }
+    plus.setAttribute("aria-label", n > 0 ? `Legg til én ${t} til` : `Legg til ${t}`);
+    n >= MAX_COUNT ? plus.setAttribute("aria-disabled", "true") : plus.removeAttribute("aria-disabled");
+    if (wasOpen && n > 0 && valN.textContent !== String(n)) {
+      val.classList.remove("bump"); void val.offsetWidth; val.classList.add("bump");
+    }
+    valN.textContent = n;
+    if (n === 0 && document.activeElement === minus) plus.focus();
+  }
+
+  /* ---------- Delvisninger ---------- */
+  function stepState(key, i) {
+    const cur = S.step;
+    if (i === cur) return { cls: "current", icon: "", status: "" };
+    if (key !== "oppsummering" && isComplete(key)) return { cls: "done", icon: I.checkSm, status: ", fullført" };
+    if (key !== "oppsummering" && S.submitted) return { cls: "error", icon: I.xSm, status: ", mangler opplysninger" };
+    return { cls: "todo", icon: "", status: "" };
+  }
+
+  function stepperHTML() {
+    const list = steps();
+    const cur = S.step;
+    const count = `Steg ${cur + 1} av ${list.length}`;
+
+    // Kompakt variant ved mer enn 7 steg: bare streker, stegliste i et panel som kan åpnes
+    if (list.length > 7) {
+      return `<nav class="stepper compact" aria-label="Steg i skjemaet">
+        <ol class="bars" aria-hidden="true">${list.map((key, i) => `<li class="${stepState(key, i).cls}"><span class="bar"></span></li>`).join("")}</ol>
+        <button type="button" class="stepper-toggle" data-action="stepper-toggle" aria-expanded="${S.stepperOpen}" aria-controls="step-panel">${count}${I.chevUp}</button>
+        <div class="step-panel" id="step-panel" ${S.stepperOpen ? "" : "hidden"}>
+          <ol>${list.map((key, i) => {
+            const st = stepState(key, i);
+            const title = esc(titleOf(key));
+            return `<li class="${st.cls}">${i === cur
+              ? `<span class="step-link" aria-current="step"><span>${i + 1}&nbsp;${title}</span>${st.icon}</span>`
+              : `<button type="button" class="step-link" data-action="goto-step" data-index="${i}"><span>${i + 1}&nbsp;${title}</span>${st.icon}<span class="sr-only">${st.status}</span></button>`}</li>`;
+          }).join("")}</ol>
+        </div>
+      </nav>`;
+    }
+
+    return `<nav class="stepper" aria-label="Steg i skjemaet">
+      <p class="stepper-count">${count}</p>
+      <ol>${list.map((key, i) => {
+        const title = titleOf(key);
+        const st = stepState(key, i);
+        const inner = `<span class="bar"></span><span class="lbl"><span class="num">${i + 1}</span>&nbsp;<span class="name">${esc(title)}</span>${st.icon}</span>`;
+        return `<li class="${st.cls}">${i === cur
+          ? `<span aria-current="step" title="${esc(title)}">${inner}</span>`
+          : `<button type="button" data-action="goto-step" data-index="${i}" title="${esc(title)}">${inner}<span class="sr-only">${st.status}</span></button>`}</li>`;
+      }).join("")}</ol></nav>`;
+  }
+
+  function noticeHTML() {
+    if (!S.notice.length) return "";
+    return `<div class="notice" role="status">${S.notice.map((n) => `<p>${n}</p>`).join("")}</div>`;
+  }
+
+  function stepErrorsHTML() {
+    const entries = Object.entries(S.errors);
+    if (!entries.length) return "";
+    return `<div class="err-summary" role="alert" id="err-summary">
+      <p>${entries.length === 1 ? "Ett felt" : entries.length + " felt"} på denne siden må rettes før du kan sende forespørselen.</p>
+      <ul>${entries.map(([, e]) => `<li><a href="#" data-action="focus-field" data-target="${e.target}">${esc(e.label)}: ${esc(e.msg)}</a></li>`).join("")}</ul>
+    </div>`;
+  }
+
+  function modalHTML() {
+    if (!S.modalOpen) return "";
+    const n = total(S.draft);
+    return `<dialog class="modal" id="ins-modal" aria-labelledby="mod-h">
+      <div class="modal-head">
+        <h2 id="mod-h">Hvilke forsikringer ønsker du tilbud på?</h2>
+        <button type="button" class="modal-close" data-action="modal-close" aria-label="Lukk uten å lagre endringer">${I.close}</button>
+      </div>
+      <div class="ins-grid">${INS.map((i) => insCard(i, S.draft[i.id] || 0, "mod")).join("")}</div>
+      <div class="modal-foot">
+        <p class="err" id="mod-err" role="alert" hidden>${I.alert}<span>Velg minst én forsikring for å fortsette.</span></p>
+        <button type="button" class="btn primary" data-action="modal-continue">Fortsett${I.arrow}</button>
+      </div>
+    </dialog>`;
+  }
+  const editButton = `<button type="button" class="btn-ghost" data-action="edit-ins" id="edit-ins" aria-haspopup="dialog">${I.pencil}Endre forsikringer</button>`;
+
+  /* ---------- Visninger ---------- */
+  function countText(n) { return `Du har valgt ${n} ${n === 1 ? "forsikring" : "forsikringer"}`; }
+
+  function viewSelect() {
+    const n = total(S.counts);
+    const cb = S.callback;
+    return `
+      <div class="title-row"><h1 class="h1" id="page-h" tabindex="-1">Hvilke forsikringer ønsker du tilbud på?</h1></div>
+      <p class="lede">Velg én eller flere forsikringer du ønsker tilbud på.</p>
+      <div class="ins-grid">${INS.map((i) => insCard(i, S.counts[i.id] || 0, "sel")).join("")}</div>
+      <p class="count" id="sel-count" aria-live="polite">${countText(n)}</p>
+      <p class="err" id="select-err" role="alert" style="margin:-6px 0 14px" ${S.selectError ? "" : "hidden"}>${I.alert}<span>${esc(S.selectError)}</span></p>
+      <button type="button" class="btn primary" data-action="start">Be om tilbud på forsikringer${I.arrow}</button>
+      <hr class="rule">
+      <section class="callback" aria-labelledby="cb-h">
+        <div><h2 id="cb-h">Vil du heller at vi skal ringe deg?</h2><p>Legg igjen telefonnummeret ditt, så tar vi kontakt med deg.</p></div>
+        ${cb.sent
+          ? `<p class="ok" role="status">Takk! Vi ringer deg på ${esc(cb.phone)} så snart vi kan.</p>`
+          : `<form id="cb-form" novalidate>
+              <div class="field">
+                <label for="cb-phone">Ditt telefonnummer</label>
+                <input class="input${cb.error ? " invalid" : ""}" id="cb-phone" type="tel" inputmode="tel" autocomplete="tel" value="${esc(cb.phone)}"${cb.error ? ' aria-invalid="true" aria-describedby="cb-err"' : ""}>
+                ${cb.error ? `<p class="err" id="cb-err">${I.alert}<span>${esc(cb.error)}</span></p>` : ""}
+              </div>
+              <button type="submit" class="btn light">Ring meg</button>
+            </form>`}
+      </section>`;
+  }
+
+  function viewInsurance(key) {
+    const d = defOf(key);
+    ensureInit(key);
+    return `${stepperHTML()}${noticeHTML()}
+      <div class="title-row"><h1 class="h1" id="page-h" tabindex="-1">${esc(headingOf(key))}</h1><span class="tag">Alle felt må fylles ut</span></div>
+      <p class="lede">${esc(d.intro)}</p>
+      ${stepErrorsHTML()}
+      <form class="form" id="step-form" novalidate>
+        <div class="grid">${fieldsHTML(key)}</div>
+        <div class="actions">
+          <div class="actions-main">
+            <button type="button" class="btn secondary" data-action="prev">Forrige</button>
+            <button type="submit" class="btn primary">Neste</button>
+          </div>
+          ${editButton}
+        </div>
+      </form>
+      ${modalHTML()}`;
+  }
+
+  function viewContact() {
+    return `${stepperHTML()}${noticeHTML()}
+      <div class="title-row"><h1 class="h1" id="page-h" tabindex="-1">${esc(CONTACT.heading)}</h1><span class="tag">Alle felt må fylles ut</span></div>
+      <p class="lede">${esc(CONTACT.intro)}</p>
+      ${stepErrorsHTML()}
+      <form class="form" id="step-form" novalidate>
+        <div class="grid">${fieldsHTML("kontakt")}</div>
+        <div class="actions">
+          <div class="actions-main">
+            <button type="button" class="btn secondary" data-action="prev">Forrige</button>
+            <button type="submit" class="btn primary">Neste</button>
+          </div>
+          ${editButton}
+        </div>
+      </form>
+      ${modalHTML()}`;
+  }
+
+  function issueText(key) {
+    const errs = Object.values(validate(key));
+    const labels = [...new Set(errs.map((e) => e.label))];
+    if (labels.length <= 3) {
+      const list = labels.length === 1 ? labels[0] : labels.slice(0, -1).join(", ") + " og " + labels[labels.length - 1];
+      return `${titleOf(key)}: ${list} ${labels.length === 1 ? "mangler eller er feil" : "mangler eller er feil"}`;
+    }
+    return `${titleOf(key)}: ${labels.length} felt mangler eller er feil`;
+  }
+
+  function viewSummary() {
+    const list = steps();
+    const issues = S.submitted ? list.filter((k) => k !== "oppsummering" && !isComplete(k)) : [];
+    return `${stepperHTML()}${noticeHTML()}
+      <div class="title-row"><h1 class="h1" id="page-h" tabindex="-1">Oppsummering</h1></div>
+      <p class="lede">Under ser du forsikringene du ber om tilbud på. Når alt ser riktig ut, trykker du på Send.</p>
+      <h2 class="h2">Forsikringene du ber om tilbud på:</h2>
+      <ul class="chips">${instances().map((k) => `<li><button type="button" class="chip" data-action="goto-step" data-index="${list.indexOf(k)}">${esc(titleOf(k))}<span class="sr-only">, gå til steget</span></button></li>`).join("")}</ul>
+      ${issues.length ? `<div class="issue-box" role="alert" tabindex="-1" id="submit-issue">
+          <p>For å gå videre må du rette opp følgende feil:</p>
+          <ul>${issues.map((k) => `<li><a href="#" data-action="goto-step" data-index="${list.indexOf(k)}">${esc(issueText(k))}</a></li>`).join("")}</ul>
+        </div>` : ""}
+      <form class="form" id="step-form" novalidate>
+        <div class="actions">
+          <div class="actions-main">
+            <button type="button" class="btn secondary" data-action="prev">Forrige</button>
+            <button type="submit" class="btn primary">Send</button>
+          </div>
+        </div>
+      </form>`;
+  }
+
+  function summarize(key) {
+    const d = defOf(key), v = vals(key), out = [];
+    for (const f of d.fields) {
+      if (out.length >= 3) break;
+      if (f.showIf && !f.showIf(v)) continue;
+      const val = v[f.id];
+      if (f.type === "text" && val) out.push(f.suffix ? `${val} ${f.suffix}` : val);
+      else if ((f.type === "select" || f.type === "radio") && val) { const o = f.options.find((x) => x.value === val); if (o) out.push(f.id === "dekning" ? "Dekning: " + o.label : o.label); }
+      else if (f.type === "repeat" && Array.isArray(val)) out.push(val.length + " " + (val.length === 1 ? f.item.toLowerCase() : f.item.toLowerCase() + "er"));
+    }
+    return out.join(" · ");
+  }
+
+  const SPOKEN = {
+    veteran: "veteran- og entusiastkjøretøy", bil: "bil", hus: "hus", innbo: "innbo", hytte: "hytte/fritidsbolig",
+    reise: "reise", verdisak: "verdisak", dyr: "dyr", bat: "båt", mc: "MC/moped/ATV/snøscooter", veteranmc: "veteran-MC",
+    traktor: "traktor og andre arbeidsmaskiner", person: "personforsikring"
+  };
+  const listJoin = (arr) => arr.length <= 1 ? arr.join("") : arr.slice(0, -1).join(", ") + " og " + arr[arr.length - 1];
+
+  function doneStepperHTML() {
+    const list = [...instances(), "kontakt"];
+    if (list.length > 7) {
+      return `<div class="stepper compact"><ol class="bars" aria-hidden="true">${list.map(() => `<li class="done"><span class="bar"></span></li>`).join("")}</ol>
+        <p class="stepper-count" style="margin:18px 0 0">Alle ${list.length} steg er fullført</p></div>`;
+    }
+    return `<div class="stepper"><p class="stepper-count">Alle steg er fullført</p>
+      <ol>${list.map((key, i) => `<li class="done"><span><span class="bar"></span><span class="lbl"><span class="num">${i + 1}</span>&nbsp;<span class="name">${esc(titleOf(key))}</span>${I.checkSm}</span></span></li>`).join("")}</ol></div>`;
+  }
+
+  function viewDone() {
+    const types = INS.filter((i) => (S.counts[i.id] || 0) > 0).map((i) => {
+      const n = S.counts[i.id];
+      return n > 1 ? `${SPOKEN[i.id]} (${n} stk.)` : SPOKEN[i.id];
+    });
+    return `${doneStepperHTML()}
+      <div class="title-row done-title">${I.okCircle}<h1 class="h1" id="page-h" tabindex="-1">Takk for din henvendelse</h1></div>
+      <p class="lede done-lede">Vi har mottatt forespørselen din om forsikringstilbud på ${esc(listJoin(types))}. Du får en bekreftelse på innsendingen på e-post. Vi tar kontakt med deg for å gi deg et tilbud innen kort tid.</p>
+      <div class="actions-main" style="margin-top:44px;flex-wrap:wrap">
+        <a href="#" class="btn light" data-noop>Tilbake til forsikring</a>
+        <button type="button" class="btn secondary" data-action="restart">Send inn en ny henvendelse</button>
+      </div>`;
+  }
+
+  /* ---------- Rendering ---------- */
+  const app = document.getElementById("app");
+  function render(focus) {
+    let html;
+    if (S.view === "select") { S.errors = {}; html = viewSelect(); }
+    else if (S.view === "done") { S.errors = {}; html = viewDone(); }
+    else {
+      const key = steps()[S.step];
+      S.errors = S.submitted ? validate(key) : {};
+      html = key === "oppsummering" ? viewSummary() : key === "kontakt" ? viewContact() : viewInsurance(key);
+    }
+    app.innerHTML = html;
+    const dlg = document.getElementById("ins-modal");
+    if (dlg) {
+      dlg.addEventListener("cancel", (ev) => { ev.preventDefault(); closeModal(); });
+      dlg.addEventListener("click", (ev) => {
+        if (ev.target !== dlg) return;
+        const r = dlg.getBoundingClientRect();
+        const inside = ev.clientX >= r.left && ev.clientX <= r.right && ev.clientY >= r.top && ev.clientY <= r.bottom;
+        if (!inside) closeModal();
+      });
+      if (!dlg.open) dlg.showModal();
+      return;
+    }
+    if (focus === "top") {
+      window.scrollTo(0, 0);
+      const h = document.getElementById("page-h");
+      if (h) h.focus({ preventScroll: true });
+    } else if (focus) {
+      const el = document.getElementById(focus);
+      if (el) el.focus({ preventScroll: true });
+    }
+  }
+  const rerenderKeepFocus = () => render(document.activeElement && document.activeElement.id);
+
+  function go(view, step) {
+    S.view = view;
+    if (step !== undefined) S.step = Math.max(0, Math.min(step, steps().length - 1));
+    S.modalOpen = false;
+    render("top");
+  }
+
+  function closeModal() {
+    const dlg = document.getElementById("ins-modal");
+    S.modalOpen = false;
+    if (dlg && dlg.open) dlg.close();
+    if (dlg) dlg.remove();
+    const btn = document.getElementById("edit-ins");
+    if (btn) btn.focus();
+  }
+
+  function applyDraft() {
+    const curKey = steps()[S.step];
+    const beforeCounts = { ...S.counts };
+    const afterCounts = Object.fromEntries(Object.entries(S.draft).filter(([, n]) => n > 0));
+    const before = instances(beforeCounts);
+    const after = instances(afterCounts);
+    const added = after.filter((k) => !before.includes(k));
+    const removed = before.filter((k) => !after.includes(k));
+    removed.forEach((k) => { delete S.values[k]; });
+    S.counts = afterCounts;
+    const list = steps();
+    let idx;
+    if (curKey === "oppsummering") idx = list.length - 1;
+    else if (curKey === "kontakt") idx = list.length - 2;
+    else if (after.includes(curKey)) idx = list.indexOf(curKey);
+    else idx = Math.min(S.step, list.length - 1);
+    S.notice = [];
+    if (added.length || removed.length) {
+      S.notice.push("Stegene er oppdatert.");
+      if (added.length) S.notice.push("Lagt til: " + added.map((k) => esc(titleOf(k, afterCounts))).join(", ") + ".");
+      if (removed.length) S.notice.push("Fjernet: " + removed.map((k) => esc(titleOf(k, beforeCounts))).join(", ") + ".");
+    }
+    const dlg = document.getElementById("ins-modal");
+    if (dlg && dlg.open) dlg.close();
+    go("steps", idx);
+  }
+
+  /* ---------- Verdier ---------- */
+  function setValue(key, value) {
+    const p = key.split("|");
+    const v = vals(p[0]);
+    if (p.length === 2) v[p[1]] = value;
+    else { v[p[1]] = v[p[1]] || []; v[p[1]][+p[2]] = v[p[1]][+p[2]] || {}; v[p[1]][+p[2]][p[3]] = value; }
+  }
+  function getValue(key) {
+    const p = key.split("|");
+    const v = vals(p[0]);
+    return p.length === 2 ? v[p[1]] : ((v[p[1]] || [])[+p[2]] || {})[p[3]];
+  }
+
+  /* ---------- Hendelser ---------- */
+  document.addEventListener("click", (e) => {
+    if (e.target.closest("[data-noop]")) e.preventDefault();
+  });
+
+  app.addEventListener("click", (e) => {
+    const b = e.target.closest("[data-action]");
+    if (!b) return;
+    const a = b.dataset.action;
+
+    if (a === "count") {
+      if (b.getAttribute("aria-disabled") === "true") return;
+      const box = b.closest(".counter");
+      const id = box.dataset.ins;
+      const store = box.dataset.ctx === "mod" ? S.draft : S.counts;
+      const n = Math.max(0, Math.min(MAX_COUNT, (store[id] || 0) + +b.dataset.delta));
+      store[id] = n;
+      updateCounter(box, n);
+      if (box.dataset.ctx === "sel") {
+        const t = total(S.counts);
+        document.getElementById("sel-count").textContent = countText(t);
+        if (t >= 1) { S.selectError = ""; document.getElementById("select-err").hidden = true; }
+      } else {
+        const t = total(S.draft);
+        app.querySelectorAll(".mod-count").forEach((x) => (x.textContent = t));
+        if (t >= 1) document.getElementById("mod-err").hidden = true;
+      }
+    }
+    else if (a === "stepper-toggle") {
+      S.stepperOpen = !S.stepperOpen;
+      b.setAttribute("aria-expanded", String(S.stepperOpen));
+      document.getElementById("step-panel").hidden = !S.stepperOpen;
+    }
+    else if (a === "details") {
+      const cid = b.dataset.cid;
+      const open = !S.expanded.has(cid);
+      open ? S.expanded.add(cid) : S.expanded.delete(cid);
+      const desc = document.getElementById(cid + "-desc");
+      if (desc) desc.hidden = !open;
+      b.setAttribute("aria-expanded", String(open));
+      b.firstChild.textContent = open ? "Skjul detaljer" : "Detaljer";
+    }
+    else if (a === "start") {
+      const t = total(S.counts);
+      if (t < 1) {
+        S.selectError = "Velg minst én forsikring for å gå videre.";
+        const err = document.getElementById("select-err");
+        err.querySelector("span").textContent = S.selectError;
+        err.hidden = false;
+        return;
+      }
+      S.selectError = ""; S.notice = [];
+      go("steps", 0);
+    }
+    else if (a === "edit-ins") {
+      S.draft = { ...S.counts };
+      S.modalOpen = true;
+      render();
+    }
+    else if (a === "modal-close") closeModal();
+    else if (a === "modal-continue") {
+      if (total(S.draft) < 1) { document.getElementById("mod-err").hidden = false; return; }
+      applyDraft();
+    }
+    else if (a === "prev") {
+      S.notice = [];
+      if (S.step === 0) go("select"); else go("steps", S.step - 1);
+    }
+    else if (a === "goto-step") {
+      e.preventDefault();
+      S.notice = [];
+      go("steps", +b.dataset.index);
+    }
+    else if (a === "rep-add") {
+      const [key, rid] = b.dataset.key.split("|");
+      const v = vals(key); v[rid] = v[rid] || []; v[rid].push({});
+      const f = defOf(key).fields.find((x) => x.id === rid);
+      render(`${key}__${rid}-${v[rid].length - 1}-${f.fields[0].id}`);
+    }
+    else if (a === "rep-remove") {
+      const [key, rid, i] = b.dataset.key.split("|");
+      vals(key)[rid].splice(+i, 1);
+      render();
+      const add = app.querySelector(`[data-action="rep-add"][data-key="${key}|${rid}"]`);
+      if (add) add.focus({ preventScroll: true });
+    }
+    else if (a === "focus-field") {
+      e.preventDefault();
+      const el = document.getElementById(b.dataset.target);
+      if (el) { el.focus({ preventScroll: true }); el.scrollIntoView({ block: "center" }); }
+    }
+    else if (a === "restart") { S = fresh(); render("top"); }
+  });
+
+  app.addEventListener("change", (e) => {
+    const t = e.target;
+    const key = t.dataset.key;
+    if (!key) return;
+    if (t.type === "checkbox") {
+      const cur = new Set(getValue(key) || []);
+      t.checked ? cur.add(t.value) : cur.delete(t.value);
+      setValue(key, [...cur]);
+    } else {
+      setValue(key, t.value);
+    }
+    const isText = t.tagName === "INPUT" && !["radio", "checkbox"].includes(t.type);
+    if (!isText && (S.errors[t.name] || t.hasAttribute("data-affects"))) rerenderKeepFocus();
+  });
+
+  app.addEventListener("input", (e) => {
+    const t = e.target;
+    if (t.id === "cb-phone") { S.callback.phone = t.value; return; }
+    const key = t.dataset.key;
+    if (!key || t.tagName !== "INPUT" || t.type === "radio" || t.type === "checkbox") return;
+    setValue(key, t.value);
+    if (S.errors[t.id]) {
+      delete S.errors[t.id];
+      t.classList.remove("invalid");
+      t.removeAttribute("aria-invalid");
+      const err = document.getElementById(t.id + "-err");
+      if (err) err.remove();
+    }
+  });
+
+  // Formatering når feltet forlates
+  app.addEventListener("focusout", (e) => {
+    const t = e.target;
+    if (!t.dataset || !t.dataset.key || t.tagName !== "INPUT") return;
+    let val = t.value.trim();
+    const kind = t.dataset.kind;
+    if ((kind === "money" || kind === "int") && /^[\d\s]+$/.test(val)) val = grp(digits(val));
+    if (t.hasAttribute("data-upper")) val = val.toUpperCase();
+    if (val !== t.value) { t.value = val; setValue(t.dataset.key, val); }
+  });
+
+  app.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const form = e.target;
+
+    if (form.id === "cb-form") {
+      const p = S.callback.phone;
+      const r = V.phone(p || "");
+      if (!p.trim() || r !== true) { S.callback.error = p.trim() ? r : "Skriv inn telefonnummeret ditt."; render("cb-phone"); return; }
+      S.callback = { phone: p.trim(), sent: true, error: "" };
+      render();
+      return;
+    }
+    if (form.id !== "step-form") return;
+
+    const key = steps()[S.step];
+    // Ingen validering underveis: Neste går alltid videre
+    if (key !== "oppsummering") { S.notice = []; go("steps", S.step + 1); return; }
+
+    // Send: valider alle steg
+    const bad = steps().filter((k) => k !== "oppsummering" && !isComplete(k));
+    if (bad.length) {
+      S.submitted = true;
+      render("submit-issue");
+      const box = document.getElementById("submit-issue");
+      if (box) box.scrollIntoView({ block: "center" });
+      return;
+    }
+    S.notice = [];
+    go("done");
+  });
+
+  /* ---------- Prototypeverktøy ---------- */
+  function exampleFor(key) {
+    const out = {};
+    defOf(key).fields.forEach((f) => {
+      if (f.ex === undefined) return;
+      out[f.id] = Array.isArray(f.ex) ? JSON.parse(JSON.stringify(f.ex)) : f.ex;
+    });
+    return out;
+  }
+  document.querySelector(".proto").addEventListener("click", (e) => {
+    const b = e.target.closest("[data-proto]");
+    if (!b) return;
+    const what = b.dataset.proto;
+    if (what === "reset") { S = fresh(); render("top"); return; }
+    if (S.view === "select") {
+      S.counts = { veteran: 1, bil: 2, bat: 1 }; S.selectError = ""; render();
+    } else if (S.view === "steps") {
+      const keys = (what === "fill-all" ? steps() : [steps()[S.step]]).filter((k) => k !== "oppsummering");
+      keys.forEach((k) => { S.values[k] = exampleFor(k); });
+      render();
+    }
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>
